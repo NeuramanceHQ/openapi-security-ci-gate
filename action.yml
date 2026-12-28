@@ -1,0 +1,67 @@
+name: 'OpenAPI & Swagger Security CI Gate (Formal Wasm64 + SARIF)'
+description: 'Zero-dep OpenAPI 3.x/Swagger 2.0 OWASP security linter & SARIF 2.1.0 gate backed by a 0-import Idris 2 Wasm64 formal kernel.'
+author: 'Neuramance, LLC'
+branding:
+  icon: 'shield'
+  color: 'blue'
+inputs:
+  path:
+    description: 'Directory or file path to scan for OpenAPI 3.x / Swagger 2.0 JSON or YAML specs.'
+    required: false
+    default: '.'
+  urls:
+    description: 'Optional comma- or newline-separated remote HTTPS OpenAPI URLs to fetch and audit.'
+    required: false
+    default: ''
+  max-poison:
+    description: 'Maximum allowed prompt-injection or invisible Unicode findings in API descriptions.'
+    required: false
+    default: '0'
+  max-secrets:
+    description: 'Maximum allowed hardcoded secret or query-string API key findings.'
+    required: false
+    default: '0'
+  max-dangerous-exec:
+    description: 'Maximum allowed high-risk transport, SSRF, Basic auth, or unauthenticated mutation findings.'
+    required: false
+    default: '0'
+  max-contract-issues:
+    description: 'Maximum allowed OpenAPI contract integrity findings (parse errors, missing responses/servers, duplicate operationId).'
+    required: false
+    default: '5'
+  sarif-out:
+    description: 'Output path for SARIF 2.1.0 report for GitHub Code Scanning.'
+    required: false
+    default: 'openapi-security-audit.sarif'
+  report-out:
+    description: 'Output path for deterministic JSON attestation report.'
+    required: false
+    default: 'openapi-security-audit.json'
+  fail-on-policy:
+    description: 'Exit non-zero when formal Wasm64 policy verdict is FAIL.'
+    required: false
+    default: 'true'
+outputs:
+  decision:
+    description: 'Formal Wasm64 gate decision: PASS or FAIL.'
+  reason:
+    description: 'Machine-readable formal verdict reason.'
+  score:
+    description: 'Deterministic OpenAPI security score (0-100).'
+  grade:
+    description: 'Security grade (A-F).'
+  specs-scanned:
+    description: 'Number of OpenAPI / Swagger specifications scanned.'
+  endpoints-audited:
+    description: 'Total HTTP operations audited across all specs.'
+  findings-count:
+    description: 'Total security and contract findings detected.'
+  receipt-sha256:
+    description: 'Deterministic SHA-256 attestation receipt.'
+  sarif-path:
+    description: 'Path to generated SARIF 2.1.0 file.'
+  report-path:
+    description: 'Path to generated JSON report file.'
+runs:
+  using: 'node24'
+  main: 'src/index.mjs'
