@@ -53,3 +53,7 @@ jobs:
 
 - **IDE Live Linter & Endpoint Preview:** [Neuramance OpenAPI & MCP Guard for VS Code / Cursor / Windsurf](https://github.com/NeuramanceHQ/vscode-openapi-mcp-guard)
 - **Continuous Compliance Receipts & Verified MCP Gateways:** [verify.neuramance.com](https://verify.neuramance.com)
+
+## Managed Cloud API (Pay-Per-Event, Zero Setup)
+
+Need a hosted REST/MCP API without setting up CI runners? Run this exact `0`-import Idris 2 Wasm64 OpenAPI OWASP API Top 10 auditor on demand (`$0.004`/audit, SARIF 2.1.0 + SHA-256 receipts) via **[Neuramance Security/ADA Wasm64 API on Apify](https://apify.com/neuramance/domain-rdap-dns-whois-mcp)** (`mode: "openapi_security_audit"`).
