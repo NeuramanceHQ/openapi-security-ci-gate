@@ -2,7 +2,7 @@
 
 Zero-dependency GitHub Action and CLI security gate for **OpenAPI 3.0 / 3.1** and **Swagger 2.0** specifications (JSON & YAML) plus live remote HTTPS `/openapi.json` endpoints.
 
-Policy verdicts (`PASS` / `FAIL`, 0–100 score, A–F grade) are computed deterministically by a bundled freestanding **0-import Wasm64** formal proof kernel (`wasm/mcp_sec_kernel.wasm`) compiled from `%default total` Idris 2 via `idris-llvm`.
+Policy verdicts (`PASS` / `FAIL`, 0–100 score, A–F grade) are computed deterministically by a bundled freestanding **0-import zero-GMP `0BSD` Wasm64** formal proof kernel (`wasm/mcp_sec_kernel.wasm`, `59,635 B`) compiled from `%default total` Idris 2 via `idris-llvm f78178b2`.
 
 ## Security Checks (OWASP API Security Top 10 & AI/MCP Tool Safety)
 
@@ -49,9 +49,10 @@ jobs:
       https://filingpulse.neuramance.com/openapi.json
 ```
 
-## Companion Tools
+## Companion Tools & Instant Pass
 
 - **IDE Live Linter & Endpoint Preview:** [Neuramance OpenAPI & MCP Guard for VS Code / Cursor / Windsurf](https://github.com/NeuramanceHQ/vscode-openapi-mcp-guard)
+- **$19 30-Day Instant All-Access Pass (Stripe — one-time, zero auto-renewal, unlocks all 9 APIs/MCP & 14 OpenVSX extensions):** [verify.neuramance.com/go/pass](https://verify.neuramance.com/go/pass) ([Whop](https://verify.neuramance.com/go/all-access))
 - **Continuous Compliance Receipts & Verified MCP Gateways:** [verify.neuramance.com](https://verify.neuramance.com)
 
 ## Managed Cloud API (Pay-Per-Event, Zero Setup)

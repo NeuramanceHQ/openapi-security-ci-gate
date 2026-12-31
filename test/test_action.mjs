@@ -15,7 +15,7 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 test('wasm64 kernel verifies 0 imports, deterministic verdicts, and 0 memory growth across 500 calls', () => {
   const kernel = new FormalPolicyWasmKernel();
   assert.equal(kernel.importCount, 0);
-  assert.equal(kernel.sha256, '7864adeb52273fade31118fa8d96c13f7fb3ae4f3ad5f6cdb892782294d39d22');
+  assert.equal(kernel.sha256, '28ffebdffe8f4d48362eb36c84eca9dd76e3fb3af5092df851cdeb8b95df2033');
   assert.ok(kernel.idrcSectionBytes > 0);
 
   const p0 = kernel.memoryPages();
